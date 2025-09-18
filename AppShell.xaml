@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Hoops_Track_Kenya.Views"
+       xmlns:local="clr-namespace:Hoops_Track_Kenya.Views"
+       x:Class="Hoops_Track_Kenya.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Title="Hoops_Track_Kenya">
+
+    <TabBar>
+
+        <Tab Title="Fixtures">
+            <Tab.Icon>
+                <FontImageSource FontFamily="FontAwesome"
+                                 Glyph="&#xf017;" 
+                                 Color="{DynamicResource IconColor}"
+                                 Size="15"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:FixturesPage}" />
+        </Tab>
+
+        <Tab Title="Stats">
+            <Tab.Icon>
+                <FontImageSource FontFamily="FontAwesome"
+                                 Glyph="&#xf200;" 
+                                 Color="{DynamicResource IconColor}" 
+                                 Size="15"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:StatsPage}" />
+        </Tab>
+
+        <Tab x:Name="HomeTab" Title="Home" Route="home">
+            <Tab.Icon>
+                <FontImageSource FontFamily="FontAwesome"
+                                 Glyph="&#xf015;" 
+                                 Color="{DynamicResource IconColor}" 
+                                 Size="30"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+
+        <Tab Title="Teams">
+            <Tab.Icon>
+                <FontImageSource FontFamily="FontAwesome"
+                                 Glyph="&#xf0c0;" 
+                                 Color="{DynamicResource IconColor}" 
+                                 Size="15"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:TeamsPage}" />
+        </Tab>
+
+        <Tab Title="Profile">
+            <Tab.Icon>
+                <FontImageSource FontFamily="FontAwesome"
+                                 Glyph="&#xf007;" 
+                                 Color="{DynamicResource IconColor}"
+                                 Size="15"/>
+            </Tab.Icon>
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+
+    </TabBar>
+
+    <ShellContent Route="teamDetail" ContentTemplate="{DataTemplate local:TeamDetailPage}" />
+
+</Shell>

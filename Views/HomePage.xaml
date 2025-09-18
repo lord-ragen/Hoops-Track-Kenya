@@ -1,0 +1,53 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Hoops_Track_Kenya.ViewModels"
+             x:Class="Hoops_Track_Kenya.Views.HomePage"
+             Title="Home">
+
+    <ContentPage.BindingContext>
+        <viewModels:HomePageViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <!-- Instagram Image Carousel -->
+            <CarouselView ItemsSource="{Binding InstagramPhotos}"
+                          HeightRequest="200"
+                          IndicatorView="carouselIndicators">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding}" Aspect="AspectFill"/>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+            <IndicatorView x:Name="carouselIndicators" IndicatorColor="Gray" SelectedIndicatorColor="Black"/>
+
+            <!-- Connect IG Feed Button (visible only to Admins) -->
+            <Button Text="Visit Page "
+                    IsVisible="{Binding IsAdmin}"
+                    BackgroundColor="#6C63FF"
+                    TextColor="White"
+                    CornerRadius="12"/>
+
+            <!-- Blog Posts Preview -->
+            <Label Text="Latest Posts" FontAttributes="Bold" FontSize="20"/>
+
+            <CollectionView ItemsSource="{Binding BlogPosts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="LightGray" CornerRadius="10" Padding="10" Margin="0,5">
+                            <HorizontalStackLayout Spacing="10">
+                                <Image Source="{Binding ThumbnailUrl}" WidthRequest="100" HeightRequest="80"/>
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16"/>
+                                    <Label Text="{Binding Snippet}" FontSize="12" MaxLines="2"/>
+                                    <Button Text="Read More" FontSize="12" Clicked="OnReadMoreClicked"/>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

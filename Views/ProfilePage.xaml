@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:view="clr-namespace:Hoops_Track_Kenya.Views"
+             xmlns:models="clr-namespace:Hoops_Track_Kenya.Models"
+             x:Class="Hoops_Track_Kenya.Views.ProfilePage"
+             Title="Profile &amp; Settings">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- Profile Section -->
+            <Label Text="User Profile" FontSize="20" FontAttributes="Bold"/>
+            
+            <Frame Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="12">
+                    <!-- Avatar -->
+                    <Image Source="{Binding Profile.Avatar}" 
+                           HeightRequest="80" 
+                           WidthRequest="80" 
+                           Aspect="AspectFill"
+                           HorizontalOptions="Center"/>
+                    
+                    <!-- Profile Info -->
+                    <Entry Text="{Binding Profile.FullName}" 
+                           Placeholder="Full Name"
+                           FontSize="16"/>
+                    <Entry Text="{Binding Profile.Email}" 
+                           Placeholder="Email"
+                           Keyboard="Email"
+                           FontSize="16"/>
+                    <Entry Text="{Binding Profile.Team}" 
+                           Placeholder="Team"
+                           FontSize="16"/>
+                    <Entry Text="{Binding Profile.Role}" 
+                           Placeholder="Role"
+                           FontSize="16"/>
+                    <Entry Text="{Binding Profile.PhoneNumber}" 
+                           Placeholder="Phone Number"
+                           Keyboard="Telephone"
+                           FontSize="16"/>
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry Text="{Binding Profile.Height}" 
+                               Placeholder="Height (cm)"
+                               Keyboard="Numeric"
+                               FontSize="16"/>
+                        <Entry Text="{Binding Profile.Weight}" 
+                               Placeholder="Weight (kg)"
+                               Keyboard="Numeric"
+                               FontSize="16"
+                               Grid.Column="1"/>
+                    </Grid>
+                    
+                    <Entry Text="{Binding Profile.Age}" 
+                           Placeholder="Age"
+                           Keyboard="Numeric"
+                           FontSize="16"/>
+                    
+                    <Button Text="Save Profile" 
+                            Command="{Binding SaveProfileCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontSize="16"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Settings Section -->
+            <Label Text="App Settings" FontSize="20" FontAttributes="Bold"/>
+            
+            <CollectionView SelectionMode="None">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type models:SettingItem}">
+                        <models:SettingItem 
+                            Title="Notifications" 
+                            Description="Receive game reminders and updates" 
+                            IsEnabled="True" />
+                        <models:SettingItem 
+                            Title="Dark Mode" 
+                            Description="Use dark theme interface" 
+                            IsEnabled="True" />
+                        <models:SettingItem 
+                            Title="Auto Sync" 
+                            Description="Automatically sync your data" 
+                            IsEnabled="True" />
+                        <models:SettingItem 
+                            Title="Location Tracking" 
+                            Description="Track your game locations" 
+                            IsEnabled="True" />
+                    </x:Array>
+                </CollectionView.ItemsSource>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" Margin="0,5" CornerRadius="8">
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                                <Label Text="{Binding Title}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold"
+                                       Grid.Column="0" Grid.Row="0"/>
+                                <Label Text="{Binding Description}" 
+                                       FontSize="14" 
+                                       TextColor="Gray"
+                                       Grid.Column="0" Grid.Row="1"/>
+                                <Switch IsToggled="{Binding IsEnabled}" 
+                                        HorizontalOptions="End"
+                                        VerticalOptions="Center"
+                                        Grid.Column="1" Grid.Row="0" Grid.RowSpan="2"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+            <Button Text="Save Settings" 
+                    Command="{Binding SaveSettingsCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="16"
+                    Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

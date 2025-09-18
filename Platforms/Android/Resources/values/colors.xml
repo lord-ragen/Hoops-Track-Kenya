@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Primary dark background -->
+	<color name="colorPrimary">#1C1C1C</color>
+	<color name="colorPrimaryDark">#121212</color>
+
+	<!-- Accent (Red and Green are both brand options, using Green as primary accent here) -->
+	<color name="colorAccent">#43A047</color>
+
+	<!-- Optional: Add others if needed -->
+	<color name="colorAccentRed">#D32F2F</color>
+	<color name="colorAccentGreen">#43A047</color>
+
+	<!-- For compatibility or fallback -->
+	<color name="white">#FFFFFF</color>
+	<color name="black">#000000</color>
+	<color name="gray">#757575</color>
+</resources>
